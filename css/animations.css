@@ -1,0 +1,64 @@
+/* ==========================================================================
+   EXCELLENCE INTERNATIONAL SCHOOL - KEYFRAME ANIMATIONS & TRANSITIONS
+   ========================================================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(229, 169, 60, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(229, 169, 60, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(229, 169, 60, 0);
+  }
+}
+
+@keyframes floatBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Scroll Reveal Classes */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pulse-badge {
+  animation: pulseGlow 2s infinite;
+}
+
+.floating-icon {
+  animation: floatBounce 3s ease-in-out infinite;
+}
