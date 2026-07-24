@@ -7,7 +7,19 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initStatsCounter();
   initSmoothScroll();
+  initContactForm();
 });
+
+function initContactForm() {
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you for contacting Excellence International School! Our admissions office will get back to you shortly.');
+      contactForm.reset();
+    });
+  }
+}
 
 /* 1. Mobile Navigation Drawer Toggle */
 function initMobileNav() {
