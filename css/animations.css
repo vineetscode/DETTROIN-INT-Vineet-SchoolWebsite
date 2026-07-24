@@ -55,6 +55,11 @@
   transform: translateY(0);
 }
 
+@keyframes tickerScroll {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
 .pulse-badge {
   animation: pulseGlow 2s infinite;
 }
