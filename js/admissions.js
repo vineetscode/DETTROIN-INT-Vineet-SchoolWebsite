@@ -80,6 +80,7 @@ function initFeeEstimator() {
   const gradeSelect = document.getElementById('feeGradeSelect');
   const transportCheckbox = document.getElementById('feeTransportCheck');
   const daycareCheckbox = document.getElementById('feeDaycareCheck');
+  const siblingCheckbox = document.getElementById('feeSiblingCheck');
   const feeDisplay = document.getElementById('estimatedFeeAmount');
   const detailsDisplay = document.getElementById('feeDetailsBreakdown');
 
@@ -95,7 +96,13 @@ function initFeeEstimator() {
     if (!gradeSelect || !feeDisplay) return;
 
     const grade = gradeSelect.value;
-    const base = baseFees[grade] || 3500;
+    let base = baseFees[grade] || 3500;
+    const isSibling = siblingCheckbox && siblingCheckbox.checked;
+    
+    if (isSibling) {
+      base = Math.round(base * 0.9);
+    }
+
     let transport = transportCheckbox && transportCheckbox.checked ? 1200 : 0;
     let daycare = daycareCheckbox && daycareCheckbox.checked ? 1800 : 0;
 
@@ -103,13 +110,15 @@ function initFeeEstimator() {
     feeDisplay.textContent = `₹${totalMonthly.toLocaleString('en-IN')}`;
 
     if (detailsDisplay) {
-      detailsDisplay.textContent = `Tuition Fee: ₹${base} | Transport: ₹${transport} | Daycare: ₹${daycare}`;
+      const discountText = isSibling ? ' (10% Sibling Discount Applied)' : '';
+      detailsDisplay.textContent = `Tuition Fee: ₹${base}${discountText} | Transport: ₹${transport} | Daycare: ₹${daycare}`;
     }
   }
 
   if (gradeSelect) gradeSelect.addEventListener('change', calculateFee);
   if (transportCheckbox) transportCheckbox.addEventListener('change', calculateFee);
   if (daycareCheckbox) daycareCheckbox.addEventListener('change', calculateFee);
+  if (siblingCheckbox) siblingCheckbox.addEventListener('change', calculateFee);
 
   // Initial calculation
   calculateFee();
