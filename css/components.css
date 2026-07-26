@@ -350,7 +350,7 @@
   position: relative;
   min-height: 85vh;
   background: linear-gradient(135deg, rgba(11, 25, 44, 0.88) 0%, rgba(30, 62, 98, 0.75) 100%),
-              url('../assets/images/hero-campus.jpg') center/cover no-repeat;
+              url('../assets/images/hero-campus.webp') center/cover no-repeat;
   display: flex;
   align-items: center;
   color: #FFFFFF;
