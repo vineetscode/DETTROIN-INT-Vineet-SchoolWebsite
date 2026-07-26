@@ -1,0 +1,29 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/images"
+public_folder: "assets/images"
+
+collections:
+  - name: "announcements"
+    label: "Announcements & Ticker"
+    folder: "content/announcements"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Publish Date", name: "date", widget: "datetime"}
+      - {label: "Category", name: "category", widget: "select", options: ["Admissions", "STREAM", "Sports", "Events"]}
+      - {label: "Summary", name: "summary", widget: "text"}
+
+  - name: "fees"
+    label: "Fee Structure"
+    folder: "content/fees"
+    create: false
+    fields:
+      - {label: "Playgroup Fee", name: "playgroup", widget: "number"}
+      - {label: "Nursery Fee", name: "nursery", widget: "number"}
+      - {label: "Kindergarten Fee", name: "kg", widget: "number"}
+      - {label: "Primary Fee", name: "primary", widget: "number"}
+      - {label: "Middle School Fee", name: "middle", widget: "number"}

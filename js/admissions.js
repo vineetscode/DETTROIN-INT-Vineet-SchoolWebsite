@@ -45,14 +45,28 @@ function initAdmissionModal() {
   }
 
   if (form) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const parentName = document.getElementById('parentName')?.value;
+      const studentName = document.getElementById('studentName')?.value;
+      const studentGrade = document.getElementById('studentGrade')?.value;
       const phone = document.getElementById('studentPhone')?.value;
+      const email = document.getElementById('studentEmail')?.value;
 
       if (!parentName || !phone) {
         alert('Please fill in all mandatory fields.');
         return;
+      }
+
+      // Try sending to Vercel Serverless API
+      try {
+        await fetch('/api/admissions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ parentName, studentName, grade: studentGrade, phone, email })
+        });
+      } catch (err) {
+        console.warn('API endpoint unavailable, falling back to client mode:', err);
       }
 
       // Display success feedback inside modal
